@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Lumina</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Lightbox specific styles */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1001;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 4px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">LUMINA.</a>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="services.html" class="nav-link">Services</a></li>
+                    <li><a href="gallery.html" class="nav-link active">Portfolio</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div style="background-color: var(--bg-section); padding: 120px 0 60px;">
+        <div class="container text-center">
+            <h5 class="text-accent reveal">Selected Works</h5>
+            <h1 class="reveal"><span class="text-reveal"><span>Our Portfolio</span></span></h1>
+        </div>
+    </div>
+
+    <!-- Gallery Grid -->
+    <section class="section">
+        <div class="container">
+            <div class="gallery-grid stagger-container">
+                <!-- Project 1 -->
+                <div class="gallery-item parallax-container">
+                    <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&w=800&q=80"
+                        alt="Interior Design" class="parallax-img" data-speed="20">
+                    <div class="gallery-overlay"><span>Modern Interior</span></div>
+                </div>
+                <!-- Project 2 -->
+                <div class="gallery-item parallax-container">
+                    <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80"
+                        alt="Brand Identity" class="parallax-img" data-speed="20">
+                    <div class="gallery-overlay"><span>Brand Identity</span></div>
+                </div>
+                <!-- Project 3 -->
+                <div class="gallery-item parallax-container">
+                    <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=800&q=80"
+                        alt="Tech Office" class="parallax-img" data-speed="20">
+                    <div class="gallery-overlay"><span>Tech Office</span></div>
+                </div>
+                <!-- Project 4 -->
+                <div class="gallery-item parallax-container">
+                    <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&fit=crop&w=800&q=80"
+                        alt="Retail Store" class="parallax-img" data-speed="20">
+                    <div class="gallery-overlay"><span>Retail Store</span></div>
+                </div>
+                <!-- Project 5 -->
+                <div class="gallery-item parallax-container">
+                    <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80"
+                        alt="Furniture Design" class="parallax-img" data-speed="20">
+                    <div class="gallery-overlay"><span>Furniture Design</span></div>
+                </div>
+                <!-- Project 6 -->
+                <div class="gallery-item parallax-container">
+                    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80"
+                        alt="Minimalist Home" class="parallax-img" data-speed="20">
+                    <div class="gallery-overlay"><span>Minimalist Home</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <i class="fas fa-times lightbox-close" onclick="closeLightbox()"></i>
+        <img class="lightbox-content" id="lightbox-img" src="" alt="Zoomed Image">
+        <div id="lightbox-caption" style="position: absolute; bottom: 30px; color: white; font-size: 1.2rem;"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>LUMINA.</h4>
+                    <p style="color: rgba(255,255,255,0.6);">
+                        Creating digital experiences that matter.
+                    </p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li>hello@lumina.com</li>
+                        <li>+1 (555) 123-4567</li>
+                        <li>123 Creative Ave, NY</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Social</h4>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Lumina Agency. All rights reserved.
+            </div>
+        </div>
+    </footer>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
